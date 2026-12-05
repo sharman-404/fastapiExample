@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{URL}}/posts/"
+method: POST
+headers:
+  Authorization: "{{bearer_token_16p3}}"
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Bucky Post5\",\r
+
+    \    \"content\": \"You're still my best friend.\",\r
+
+    \    \"published\": true\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{JWT}}"
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
+order: 5000

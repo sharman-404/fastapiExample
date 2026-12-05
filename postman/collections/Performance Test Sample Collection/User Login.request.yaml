@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{URL}}/login"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: username
+      value: thor@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: thor123
+      description: ""
+      disabled: false
+auth:
+  type: bearer
+  credentials:
+    token: "{{JWT}}"
+scripts:
+  - type: afterResponse
+    code: "\r
+
+      if (pm.response.code === 200) {\r
+
+      \    const response = pm.response.json();\r
+
+      \r
+
+      \    if (response.access_token) {\r
+
+      \        pm.environment.set(\"JWT\", response.access_token);\r
+
+      \        console.log(\"JWT saved successfully\");\r
+
+      \    }\r
+
+      } else {\r
+
+      \    console.log(\"Login failed:\", pm.response.text());\r
+
+      }\r\n"
+    language: text/javascript
+order: 2000
